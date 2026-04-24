@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-usage-report"
+version = "0.1.0"
+description = "Parse LLM API response logs (Anthropic, OpenAI, Google) and generate token / cost reports. No framework adoption required."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Mukunda Katta", email = "mukundkst@gmail.com" }]
+keywords = [
+  "llm",
+  "anthropic",
+  "openai",
+  "google",
+  "gemini",
+  "claude",
+  "usage",
+  "cost",
+  "tokens",
+  "billing",
+  "cli",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: System :: Logging",
+  "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.urls]
+Homepage = "https://github.com/MukundaKatta/llm-usage-report"
+Issues = "https://github.com/MukundaKatta/llm-usage-report/issues"
+Source = "https://github.com/MukundaKatta/llm-usage-report"
+
+[project.scripts]
+llm-usage-report = "llm_usage_report.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_usage_report"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/README.md", "/LICENSE"]
