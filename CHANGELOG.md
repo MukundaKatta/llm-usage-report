@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.1] - 2026-04-24
+
+### Added
+- `--alert-at USD` flag for the CLI. When total cost across the report meets or exceeds the threshold, the process exits with code `3` and prints an alert line to stderr. Useful as a CI budget alarm:
+
+  ```bash
+  llm-usage-report logs/ --alert-at 50 --format table
+  # exits 3 if total cost is $50 or more
+  ```
+
+  Report output is still printed before the alert, so CI logs show what tripped the alarm.
+
 ## [0.1.0] - 2026-04-24
 
 ### Added

@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Iterable, Sequence
 
 from llm_usage_report import __version__
-from llm_usage_report.aggregator import GroupKey, aggregate
+from llm_usage_report.aggregator import GroupKey, aggregate, total
 from llm_usage_report.formatters import format_csv, format_json, format_table
 from llm_usage_report.parsers import parse_stream
 from llm_usage_report.pricing import load_pricing_override
@@ -67,6 +67,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         ),
     )
     parser.add_argument(
+        "--alert-at",
+        type=float,
+        default=None,
+        metavar="USD",
+        help=(
+            "Exit with code 3 if total cost across all records is >= this threshold (USD). "
+            "Useful as a CI budget alarm. Report output is still printed."
+        ),
+    )
+    parser.add_argument(
         "--version",
         action="version",
         version=f"llm-usage-report {__version__}",
@@ -97,6 +107,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(format_csv(summaries), end="")
     else:
         print(format_table(summaries, group_label=group_key.value))
+
+    if args.alert_at is not None:
+        total_cost = total(summaries).estimated_cost_usd
+        if total_cost >= args.alert_at:
+            print(
+                f"\n[alert] total cost ${total_cost:,.2f} >= threshold ${args.alert_at:,.2f}",
+                file=sys.stderr,
+            )
+            return 3
+
     return 0
 
 

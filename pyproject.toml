@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "llm-usage-report"
-version = "0.1.0"
-description = "Parse LLM API response logs (Anthropic, OpenAI, Google) and generate token / cost reports. No framework adoption required."
+version = "0.1.1"
+description = "Parse LLM API response logs (Anthropic, OpenAI, Google) and generate token / cost reports. Supports a --alert-at budget alarm that exits non-zero when total cost exceeds a threshold. No framework adoption required."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
